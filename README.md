@@ -20,6 +20,22 @@ Requirements in the consuming app:
 - `react` / `react-dom` ^19 (peer dependencies)
 - `sass` (peer dependency — needed to compile the `.scss`; `sass-embedded` also works)
 
+### Next.js / webpack
+
+Vite consumers need no extra config. Next.js (and other webpack-based setups) don't
+compile TypeScript/SCSS inside `node_modules` by default, so opt this package in via
+`transpilePackages` in `next.config.ts`:
+
+```ts
+import type { NextConfig } from 'next';
+
+const nextConfig: NextConfig = {
+  transpilePackages: ['natural'],
+};
+
+export default nextConfig;
+```
+
 ## Setup
 
 Import the tokens **once**, globally (e.g. in your app entry):
