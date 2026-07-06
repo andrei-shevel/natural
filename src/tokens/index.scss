@@ -1,4 +1,4 @@
-// @notable/ui/tokens — load order matters: primitives → semantics → reset.
+// natural/tokens — load order matters: primitives → semantics → reset.
 // The reset references semantic tokens; semantics reference primitives.
 
 @forward 'primitives';

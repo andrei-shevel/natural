@@ -1,4 +1,4 @@
-// @notable/ui — shared Sass mixins. Import with `@use '@notable/ui/mixins' as m;`.
+// natural — shared Sass mixins. Import with `@use 'natural/mixins' as m;`.
 
 @mixin focus-ring($color: var(--accent-soft), $width: 3px) {
   outline: none;

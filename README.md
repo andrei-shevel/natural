@@ -1,11 +1,11 @@
-# @notable/ui
+# natural
 
 Shared React design system: primitives, blocks, design tokens, and Sass mixins.
 
 This is a **source package** — it ships raw `.ts`/`.tsx`/`.scss` with no build step.
 The consuming app's bundler compiles it. This works out of the box with **Vite**;
 webpack/Next.js consumers need to opt the package into transpilation (e.g.
-`transpilePackages: ['@notable/ui']`).
+`transpilePackages: ['natural']`).
 
 ## Install
 
@@ -25,7 +25,7 @@ Requirements in the consuming app:
 Import the tokens **once**, globally (e.g. in your app entry):
 
 ```ts
-import '@notable/ui/tokens';
+import 'natural/tokens';
 ```
 
 This loads, in order: primitive tokens → semantic tokens → base reset.
@@ -36,8 +36,8 @@ The order matters — semantics alias primitives, and the reset references seman
 ### Components
 
 ```tsx
-import { Button, Input, Dialog, Menu, Popover, Tooltip } from '@notable/ui';
-import { Icon, Tag, Avatar, Kbd, Spinner } from '@notable/ui';
+import { Button, Input, Dialog, Menu, Popover, Tooltip } from 'natural';
+import { Icon, Tag, Avatar, Kbd, Spinner } from 'natural';
 ```
 
 - `src/primitives/` — interactive building blocks (Button, Input, Dialog, Menu, Popover, Tooltip), built on Radix UI.
@@ -49,7 +49,7 @@ Re-exports all of `lucide-react`, so consumers don't depend on it directly
 (and the icon version stays consistent across apps):
 
 ```tsx
-import { Search, Settings } from '@notable/ui/icons';
+import { Search, Settings } from 'natural/icons';
 
 <Icon icon={Search} />;
 ```
@@ -64,7 +64,7 @@ never use primitives directly, so theming keeps working.
 ### Mixins
 
 ```scss
-@use '@notable/ui/mixins' as m;
+@use 'natural/mixins' as m;
 
 .myThing {
   @include m.focus-ring;

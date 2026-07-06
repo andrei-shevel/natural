@@ -1,4 +1,4 @@
-// @notable/ui — public barrel.
+// natural — public barrel.
 
 // Primitives
 export * from './primitives/Button';
