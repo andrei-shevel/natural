@@ -1,0 +1,3 @@
+allowBuilds:
+  # Optional dep of sass, only used for `sass --watch`; build script not needed.
+  '@parcel/watcher': false

@@ -1,7 +1,12 @@
 {
-  "name": "natural",
+  "name": "@notable/ui",
   "version": "0.0.1",
+  "private": true,
+  "license": "UNLICENSED",
   "type": "module",
+  "files": [
+    "src"
+  ],
   "sideEffects": [
     "*.scss",
     "*.css"
@@ -17,11 +22,12 @@
     "typecheck": "tsc -b"
   },
   "peerDependencies": {
-    "clsx": "^2.1.1",
     "react": "^19",
-    "react-dom": "^19"
+    "react-dom": "^19",
+    "sass": "^1.70.0"
   },
   "dependencies": {
+    "clsx": "^2.1.1",
     "@radix-ui/react-dialog": "^1.1.6",
     "@radix-ui/react-dropdown-menu": "^2.1.6",
     "@radix-ui/react-popover": "^1.1.6",
