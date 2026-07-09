@@ -32,12 +32,17 @@ import styles from './Tree.module.scss';
 // file-explorer concerns (per-type icons, sort order, rename…) belong in the
 // consumer, which maps its data onto `Tree.Item` nesting. An item with
 // children is a branch; collapsed branches unmount their children.
+// Modifier-click (⌘/⌥/Ctrl) on an expanded branch collapses it together with
+// all expanded descendants, without changing the selection. The recursive
+// counterpart (expand-all) is deliberately absent: collapsed subtrees are
+// unmounted, so their values are unknowable here.
 
 type TreeContextValue = {
   selected: string | null;
   select: (value: string) => void;
   expanded: readonly string[];
   toggleExpanded: (value: string) => void;
+  collapseDeep: (value: string) => void;
   focused: string | null;
   setFocused: (value: string) => void;
 };
@@ -48,6 +53,11 @@ const DepthContext = createContext(0);
 function assignRef<T>(ref: ForwardedRef<T>, node: T | null) {
   if (typeof ref === 'function') ref(node);
   else if (ref) ref.current = node;
+}
+
+// ⌥ matches the VS Code gesture; ⌘/Ctrl cover the platform-natural reflexes.
+function isRecursiveCollapse(event: MouseEvent) {
+  return event.metaKey || event.ctrlKey || event.altKey;
 }
 
 export type TreeRootProps = HTMLAttributes<HTMLUListElement> & {
@@ -96,6 +106,29 @@ const Root = forwardRef<HTMLUListElement, TreeRootProps>(function TreeRoot(
       const next = expanded.includes(value)
         ? expanded.filter((v) => v !== value)
         : [...expanded, value];
+      if (expandedProp === undefined) setInternalExpanded(next);
+      onExpandedChange?.(next);
+    },
+    [expanded, expandedProp, onExpandedChange],
+  );
+
+  // Collapses a branch and every expanded branch inside it in one state
+  // update. Only rendered descendants can be expanded, so the DOM query is
+  // exhaustive.
+  const collapseDeep = useCallback(
+    (value: string) => {
+      const item = rootRef.current?.querySelector<HTMLElement>(
+        `[data-tree-value="${CSS.escape(value)}"]`,
+      );
+      if (!item) return;
+      const remove = new Set([value]);
+      for (const el of item.querySelectorAll<HTMLElement>(
+        '[role="treeitem"][aria-expanded="true"]',
+      )) {
+        if (el.dataset.treeValue !== undefined) remove.add(el.dataset.treeValue);
+      }
+      const next = expanded.filter((v) => !remove.has(v));
+      if (next.length === expanded.length) return;
       if (expandedProp === undefined) setInternalExpanded(next);
       onExpandedChange?.(next);
     },
@@ -187,8 +220,8 @@ const Root = forwardRef<HTMLUListElement, TreeRootProps>(function TreeRoot(
   };
 
   const context = useMemo<TreeContextValue>(
-    () => ({ selected, select, expanded, toggleExpanded, focused, setFocused }),
-    [selected, select, expanded, toggleExpanded, focused],
+    () => ({ selected, select, expanded, toggleExpanded, collapseDeep, focused, setFocused }),
+    [selected, select, expanded, toggleExpanded, collapseDeep, focused],
   );
 
   return (
@@ -221,7 +254,7 @@ const Item = forwardRef<HTMLLIElement, TreeItemProps>(function TreeItem(
 ) {
   const context = useContext(TreeContext);
   if (!context) throw new Error('Tree.Item must be used within Tree.Root');
-  const { selected, select, expanded, toggleExpanded, focused, setFocused } = context;
+  const { selected, select, expanded, toggleExpanded, collapseDeep, focused, setFocused } = context;
   const depth = useContext(DepthContext);
   const liRef = useRef<HTMLLIElement | null>(null);
 
@@ -229,15 +262,20 @@ const Item = forwardRef<HTMLLIElement, TreeItemProps>(function TreeItem(
   const isSelected = selected === value;
   const isExpanded = isBranch && expanded.includes(value);
 
-  const handleRowClick = () => {
-    select(value);
-    if (isBranch) toggleExpanded(value);
+  const handleRowClick = (event: MouseEvent<HTMLDivElement>) => {
+    if (isRecursiveCollapse(event) && isExpanded) {
+      collapseDeep(value);
+    } else {
+      select(value);
+      if (isBranch) toggleExpanded(value);
+    }
     liRef.current?.focus();
   };
 
   const handleCaretClick = (event: MouseEvent<HTMLSpanElement>) => {
     event.stopPropagation();
-    toggleExpanded(value);
+    if (isRecursiveCollapse(event) && isExpanded) collapseDeep(value);
+    else toggleExpanded(value);
     liRef.current?.focus();
   };
 

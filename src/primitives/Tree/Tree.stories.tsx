@@ -95,6 +95,8 @@ function FileExplorer() {
       </Tree.Root>
       <p style={{ marginTop: 16, color: 'var(--text-muted)', fontSize: 'var(--text-meta-size)' }}>
         Selected: {selected ?? 'none'}
+        <br />
+        ⌘/⌥-click an expanded folder to collapse it and everything inside.
       </p>
     </div>
   );
