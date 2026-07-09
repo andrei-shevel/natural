@@ -7,6 +7,7 @@ export * from './primitives/Dialog';
 export * from './primitives/Menu';
 export * from './primitives/Popover';
 export * from './primitives/Tooltip';
+export * from './primitives/Tree';
 
 // Blocks
 export * from './blocks/Icon';
