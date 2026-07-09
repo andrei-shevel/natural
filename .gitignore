@@ -20,3 +20,6 @@ pnpm-debug.log*
 
 # vite
 .vite/
+
+# storybook
+storybook-static/
