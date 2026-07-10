@@ -1,4 +1,6 @@
 import type { CSSProperties } from 'react';
+import cx from 'clsx';
+
 import styles from './Spinner.module.scss';
 
 export type SpinnerProps = {
@@ -19,7 +21,7 @@ export function Spinner({ size = 16, label = 'Loading', className }: SpinnerProp
     <span
       role="status"
       aria-label={label}
-      className={[styles.spinner, className].filter(Boolean).join(' ')}
+      className={cx(styles.spinner, className)}
       style={style}
     />
   );
