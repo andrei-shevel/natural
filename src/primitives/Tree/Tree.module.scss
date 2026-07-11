@@ -51,21 +51,6 @@
   }
 }
 
-.caret {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  width: var(--space-4);
-  height: var(--space-4);
-  color: var(--text-faint);
-  transition: transform var(--duration-fast) var(--easing-standard);
-}
-
-.caret-expanded {
-  transform: rotate(90deg);
-}
-
 .label {
   display: flex;
   align-items: center;

@@ -21,9 +21,6 @@ import type {
 } from 'react';
 import cx from 'clsx';
 
-import { ChevronRight } from '../../icons';
-import { Icon } from '../../blocks/Icon';
-
 import styles from './Tree.module.scss';
 
 // Generic tree view implementing the WAI-ARIA treeview pattern with a roving
@@ -272,13 +269,6 @@ const Item = forwardRef<HTMLLIElement, TreeItemProps>(function TreeItem(
     liRef.current?.focus();
   };
 
-  const handleCaretClick = (event: MouseEvent<HTMLSpanElement>) => {
-    event.stopPropagation();
-    if (isRecursiveCollapse(event) && isExpanded) collapseDeep(value);
-    else toggleExpanded(value);
-    liRef.current?.focus();
-  };
-
   const handleFocus = (event: FocusEvent<HTMLLIElement>) => {
     onFocus?.(event);
     // Focus events from nested items bubble here — only track our own.
@@ -307,13 +297,6 @@ const Item = forwardRef<HTMLLIElement, TreeItemProps>(function TreeItem(
         style={{ '--tree-depth': depth } as CSSProperties}
         onClick={handleRowClick}
       >
-        <span
-          className={cx(styles.caret, isExpanded && styles['caret-expanded'])}
-          aria-hidden="true"
-          onClick={isBranch ? handleCaretClick : undefined}
-        >
-          {isBranch ? <Icon icon={ChevronRight} size={14} /> : null}
-        </span>
         <span className={styles.label}>{label}</span>
       </div>
       {isExpanded ? (
